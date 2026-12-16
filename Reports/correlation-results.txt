@@ -1,0 +1,43 @@
+SECURITY EVENT CORRELATION
+=================================================================
+2026-12-16 09:00:10 [AUTH] 2026-12-16 09:00:10 SERVER01 sshd: Successful login for user rakshaa from 10.0.0.20
+2026-12-16 09:15:12 [AUTH] 2026-12-16 09:15:12 SERVER01 sshd: Failed login for user admin from 192.0.2.25
+2026-12-16 09:15:18 [AUTH] 2026-12-16 09:15:18 SERVER01 sshd: Failed login for user admin from 192.0.2.25
+2026-12-16 09:15:24 [AUTH] 2026-12-16 09:15:24 SERVER01 sshd: Failed login for user admin from 192.0.2.25
+2026-12-16 09:16:02 [AUTH] 2026-12-16 09:16:02 SERVER01 sshd: Successful login for user admin from 192.0.2.25
+2026-12-16 09:16:30 [ENDPOINT] 2026-12-16 09:16:30 SERVER01: New process created: /tmp/update-check
+2026-12-16 09:17:10 [AUTH] 2026-12-16 09:17:10 SERVER01 sudo: admin executed command /usr/bin/id
+2026-12-16 09:17:10 [ENDPOINT] 2026-12-16 09:17:10 SERVER01: Privileged command executed by admin
+2026-12-16 09:17:30 [FIREWALL] 2026-12-16 09:17:30 FIREWALL: ALLOW source=10.0.0.15 destination=198.51.100.77 port=443 protocol=TCP
+2026-12-16 09:17:45 [ENDPOINT] 2026-12-16 09:17:45 SERVER01: Unusual outbound network connection detected
+2026-12-16 09:18:00 [FIREWALL] 2026-12-16 09:18:00 FIREWALL: DENY source=10.0.0.15 destination=203.0.113.55 port=4444 protocol=TCP
+2026-12-16 09:18:25 [AUTH] 2026-12-16 09:18:25 SERVER01 sshd: Successful login for user rakshaa from 10.0.0.20
+2026-12-16 09:19:00 [ENDPOINT] 2026-12-16 09:19:00 SERVER01: Security monitoring alert generated
+2026-12-16 09:19:15 [FIREWALL] 2026-12-16 09:19:15 FIREWALL: ALLOW source=10.0.0.20 destination=10.0.0.15 port=22 protocol=TCP
+
+INCIDENT CORRELATION
+=================================================================
+Primary event: Successful admin login after repeated failures.
+[RELATED TIME WINDOW] 2026-12-16 09:16:30 [ENDPOINT]
+2026-12-16 09:16:30 SERVER01: New process created: /tmp/update-check
+[RELATED TIME WINDOW] 2026-12-16 09:17:10 [ENDPOINT]
+2026-12-16 09:17:10 SERVER01: Privileged command executed by admin
+[RELATED TIME WINDOW] 2026-12-16 09:17:30 [FIREWALL]
+2026-12-16 09:17:30 FIREWALL: ALLOW source=10.0.0.15 destination=198.51.100.77 port=443 protocol=TCP
+[RELATED TIME WINDOW] 2026-12-16 09:17:45 [ENDPOINT]
+2026-12-16 09:17:45 SERVER01: Unusual outbound network connection detected
+[RELATED TIME WINDOW] 2026-12-16 09:18:00 [FIREWALL]
+2026-12-16 09:18:00 FIREWALL: DENY source=10.0.0.15 destination=203.0.113.55 port=4444 protocol=TCP
+[RELATED TIME WINDOW] 2026-12-16 09:19:00 [ENDPOINT]
+2026-12-16 09:19:00 SERVER01: Security monitoring alert generated
+[RELATED TIME WINDOW] 2026-12-16 09:19:15 [FIREWALL]
+2026-12-16 09:19:15 FIREWALL: ALLOW source=10.0.0.20 destination=10.0.0.15 port=22 protocol=TCP
+
+ANALYST NOTES
+- Suspicious admin login sequence detected.
+- Endpoint events occurred shortly after the login.
+- Firewall events occurred within the investigation window.
+- Firewall source IP differs from the authentication source.
+- Host and network identity correlation requires verification.
+
+Assessment: Further investigation recommended.

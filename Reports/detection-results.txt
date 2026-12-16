@@ -1,0 +1,12 @@
+SIEM-STYLE INCIDENT DETECTION
+=============================================
+
+[HIGH PRIORITY ALERT]
+User: admin
+Source IP: 192.0.2.25
+Failed attempts: 3
+Successful login: 2026-12-16 09:16:02
+Finding: Repeated failed logins followed by success.
+
+=============================================
+Total alerts generated: 1
